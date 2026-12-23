@@ -446,7 +446,7 @@ function start(mode){
   play();
 }
 
-/* ---------- visuels ---------- */
+/* visuel */
 function vis(img){
   const W=640,hl='var(--teal)',base='var(--card)',st='var(--royal)',tx='var(--ink)';
   if(img.k==='osi'){const h=34,g=6;return `<svg viewBox="0 0 ${W} ${7*(h+g)+10}" role="img" aria-label="Pile du modèle OSI, couche ${img.h} mise en évidence">${[7,6,5,4,3,2,1].map((n,i)=>{const on=n===img.h,y=5+i*(h+g);return `<rect x="150" y="${y}" width="340" height="${h}" rx="8" fill="${on?hl:base}" stroke="${on?hl:st}" stroke-width="2"/><text x="125" y="${y+h/2+6}" text-anchor="end" font-family="Outfit" font-weight="700" font-size="18" fill="${tx}">${n}</text><text x="320" y="${y+h/2+6}" text-anchor="middle" font-family="Inter" font-size="16" font-weight="700" fill="${on?'#0B2E24':tx}">${on?'?':'Couche '+n}</text>`}).join('')}</svg>`}
@@ -464,9 +464,8 @@ function vis(img){
   return '';
 }
 
-/* ---------- ambiance ivoirienne ----------
-   Liste modifiable : ajoute, retire ou corrige une phrase ici, rien d’autre à toucher.
-   taux = part des messages concernés (0.2 = 20 %). fin : min/max = réussite en % où la phrase peut sortir. */
+/*ambiance ivoirienne */
+
 const AMBIANCE={
 taux:.2,
 faux:['Eh tchai champion, tu peux faire mieux !','Yako ! On regarde la correction.','Premier gaou n’est pas gaou !'],
@@ -475,7 +474,7 @@ serie:['Tchieee ! Quelle série !','Tu as djafoule !','Ton niveau, ça ment pas 
 difficile:['Petit marteau casse gros caillou.','Faut sciencer un peu…','Faut te mou, lis bien la question.'],
 fin:[{t:'Découragement n’est pas ivoirien !',min:0,max:49},{t:'Y’a pas drap, tu vas te rattraper !',min:50,max:69},{t:'En même temps est mieux : on rejoue ?',min:0,max:100}]};
 const ambLast={};
-// Renvoie une phrase, ou '' : le jeu affiche alors son message standard.
+
 function ambiance(cat,pct){
   if(!store.get('qr_ambiance',true)||Math.random()>=AMBIANCE.taux)return '';
   const all=AMBIANCE[cat].filter(e=>!e.t||(pct>=e.min&&pct<=e.max)).map(e=>e.t||e);
